@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="diagrams.net" version="24.0.0">
+  <diagram name="Blueprint AI - AWS Image Sharing App">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="aws_cloud" value="AWS Cloud (us-east-1)" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;strokeColor=#232F3E;fillColor=#ffffff;verticalLabelPosition=top;verticalAlign=bottom;align=center;html=1;" vertex="1" parent="1">
+          <mxGeometry x="280" y="60" width="1160" height="960" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_api" value="API Layer" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_general;strokeColor=#E7157B;fillColor=#F4B9DA;verticalLabelPosition=top;verticalAlign=bottom;align=center;html=1;fontSize=12;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="60" y="80" width="540" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_identity" value="Identity" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_identity_compliance;strokeColor=#BF0816;fillColor=#F5B7B1;verticalLabelPosition=top;verticalAlign=bottom;align=center;html=1;fontSize=12;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="660" y="80" width="220" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_compute" value="Compute" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_compute;strokeColor=#ED7100;fillColor=#F5CBA7;verticalLabelPosition=top;verticalAlign=bottom;align=center;html=1;fontSize=12;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="60" y="360" width="540" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_storage" value="Storage" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_storage;strokeColor=#3F8624;fillColor=#D5F5E3;verticalLabelPosition=top;verticalAlign=bottom;align=center;html=1;fontSize=12;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="660" y="360" width="440" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_iam" value="IAM" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_identity_compliance;strokeColor=#BF0816;fillColor=#F5B7B1;verticalLabelPosition=top;verticalAlign=bottom;align=center;html=1;fontSize=12;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="60" y="640" width="240" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_runtime" value="Container Runtime" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_compute;strokeColor=#ED7100;fillColor=#F5CBA7;verticalLabelPosition=top;verticalAlign=bottom;align=center;html=1;fontSize=12;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="360" y="640" width="240" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="apigw" value="&lt;b&gt;API Gateway&lt;/b&gt;&lt;br&gt;myapp-api" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.api_gateway;labelBackgroundColor=#ffffff;sketch=0;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fillColor=#E7157B;strokeColor=#ffffff;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="100" y="140" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="cognitoauth" value="&lt;font color=&quot;#cc0000&quot;&gt;&lt;b&gt;Cognito Authorizer&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#cc0000&quot;&gt;&#9888; HIGH: Token unverified&lt;/font&gt;" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cognito;labelBackgroundColor=#ffffff;sketch=0;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fillColor=#BF0816;strokeColor=#ffffff;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="360" y="140" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="cognito" value="&lt;b&gt;Cognito User Pool&lt;/b&gt;&lt;br&gt;myapp-users" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cognito;labelBackgroundColor=#ffffff;sketch=0;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fillColor=#BF0816;strokeColor=#ffffff;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="720" y="140" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lambdaviewer" value="&lt;font color=&quot;#cc0000&quot;&gt;&lt;b&gt;Lambda&lt;/b&gt;&lt;/font&gt;&lt;br&gt;myapp-image-viewer&lt;br&gt;&lt;font color=&quot;#cc0000&quot;&gt;&#9888; HIGH: No timeout/DLQ&lt;/font&gt;" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;labelBackgroundColor=#ffffff;sketch=0;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fillColor=#ED7100;strokeColor=#ffffff;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="100" y="420" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lambdauploader" value="&lt;font color=&quot;#cc0000&quot;&gt;&lt;b&gt;Lambda&lt;/b&gt;&lt;/font&gt;&lt;br&gt;myapp-image-uploader&lt;br&gt;&lt;font color=&quot;#cc0000&quot;&gt;&#9888; HIGH: No concurrency limit&lt;/font&gt;" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;labelBackgroundColor=#ffffff;sketch=0;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fillColor=#ED7100;strokeColor=#ffffff;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="360" y="420" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="s3private" value="&lt;font color=&quot;#cc0000&quot;&gt;&lt;b&gt;S3 Private Images&lt;/b&gt;&lt;/font&gt;&lt;br&gt;myapp-private-images&lt;br&gt;&lt;font color=&quot;#cc0000&quot;&gt;&#9888; HIGH: No encryption&lt;/font&gt;" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;labelBackgroundColor=#ffffff;sketch=0;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fillColor=#3F8624;strokeColor=#ffffff;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="700" y="420" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="s3public" value="&lt;b&gt;S3 Public Uploads&lt;/b&gt;&lt;br&gt;myapp-public-uploads&lt;br&gt;&lt;font color=&quot;#cc7700&quot;&gt;&#9888; MEDIUM: No bucket policy&lt;/font&gt;" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;labelBackgroundColor=#ffffff;sketch=0;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fillColor=#3F8624;strokeColor=#ffffff;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="940" y="420" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="iamrole" value="&lt;font color=&quot;#cc0000&quot;&gt;&lt;b&gt;IAM Role&lt;/b&gt;&lt;/font&gt;&lt;br&gt;myapp-lambda-exec&lt;br&gt;&lt;font color=&quot;#cc0000&quot;&gt;&#9888; HIGH: s3:* on *&lt;/font&gt;" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.role;labelBackgroundColor=#ffffff;sketch=0;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fillColor=#BF0816;strokeColor=#ffffff;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="100" y="700" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="docker" value="&lt;font color=&quot;#cc0000&quot;&gt;&lt;b&gt;Docker Container&lt;/b&gt;&lt;/font&gt;&lt;br&gt;python:3.11-slim&lt;br&gt;&lt;font color=&quot;#cc0000&quot;&gt;&#9888; HIGH: Runs as root&lt;/font&gt;" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ecs;labelBackgroundColor=#ffffff;sketch=0;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fillColor=#ED7100;strokeColor=#ffffff;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="420" y="700" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="anonuser" value="Anonymous User" style="shape=mxgraph.aws4.user;labelBackgroundColor=#ffffff;sketch=0;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fillColor=#232F3E;strokeColor=#ffffff;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="40" y="220" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="authuser" value="Authenticated User" style="shape=mxgraph.aws4.user;labelBackgroundColor=#ffffff;sketch=0;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fillColor=#232F3E;strokeColor=#ffffff;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="40" y="420" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="POST /upload (no auth)" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#cc0000;fontColor=#cc0000;fontStyle=1;" edge="1" source="anonuser" target="apigw" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" value="GET/DELETE /images (Bearer)" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f62fe;" edge="1" source="authuser" target="apigw" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" value="POST /upload (NONE)" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#cc0000;fontColor=#cc0000;" edge="1" source="apigw" target="lambdauploader" parent="aws_cloud"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" value="GET/DELETE /images" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f62fe;" edge="1" source="apigw" target="cognitoauth" parent="aws_cloud"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" value="validates token" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f62fe;" edge="1" source="cognitoauth" target="cognito" parent="aws_cloud"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" value="HIGH: app bypasses verify" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#cc0000;fontColor=#cc0000;fontStyle=1;" edge="1" source="cognitoauth" target="lambdaviewer" parent="aws_cloud"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" value="list/delete (no retry)" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#3F8624;" edge="1" source="lambdaviewer" target="s3private" parent="aws_cloud"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e8" value="put object (no retry/timeout)" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#3F8624;" edge="1" source="lambdauploader" target="s3public" parent="aws_cloud"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e9" value="assumes" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;strokeColor=#BF0816;" edge="1" source="lambdaviewer" target="iamrole" parent="aws_cloud"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e10" value="assumes" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;strokeColor=#BF0816;" edge="1" source="lambdauploader" target="iamrole" parent="aws_cloud"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e11" value="hosts" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;strokeColor=#ED7100;" edge="1" source="docker" target="lambdaviewer" parent="aws_cloud"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e12" value="hosts" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;strokeColor=#ED7100;" edge="1" source="docker" target="lambdauploader" parent="aws_cloud"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

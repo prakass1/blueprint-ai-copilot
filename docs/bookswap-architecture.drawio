@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="diagrams.net" version="24.0.0">
+  <diagram name="BookSwap Architecture">
+    <mxGraphModel dx="1654" dy="1169" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- AWS Cloud boundary -->
+        <mxCell id="aws_cloud" value="AWS eu-west-2 — BookSwap Marketplace" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;strokeColor=#232F3E;fillColor=none;verticalLabelPosition=top;verticalAlign=bottom;align=center;spacingTop=25;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="200" y="20" width="1400" height="1100" as="geometry" />
+        </mxCell>
+
+        <!-- Public Internet actors -->
+        <mxCell id="user" value="Buyer / Seller" style="shape=mxgraph.aws4.user;fillColor=#232F3E;strokeColor=none;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="20" y="80" width="60" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_user" value="Admin" style="shape=mxgraph.aws4.user;fillColor=#232F3E;strokeColor=none;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="20" y="300" width="60" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="paypal_ext" value="PayPal" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="20" y="520" width="120" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Edge / CDN group -->
+        <mxCell id="edge_group" value="Edge / CDN" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_compute;strokeColor=#E7157B;fillColor=none;verticalLabelPosition=top;verticalAlign=bottom;align=center;spacingTop=20;fontStyle=1;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="20" y="40" width="400" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="cloudfront" value="CloudFront" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudfront;fillColor=#8C4FFF;strokeColor=#ffffff;fontColor=#ffffff;fontStyle=1;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="40" y="80" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="waf" value="AWS WAF" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.waf;fillColor=#DD344C;strokeColor=#ffffff;fontColor=#232F3E;fontStyle=1;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="160" y="80" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="s3_static" value="S3&#xa;SPA + Photos" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;fillColor=#3F8624;strokeColor=#ffffff;fontColor=#232F3E;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="300" y="80" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Identity -->
+        <mxCell id="cognito" value="Amazon Cognito&#xa;OIDC/SAML SSO" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cognito;fillColor=#BF0816;strokeColor=#ffffff;fontColor=#232F3E;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="470" y="80" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- API Layer -->
+        <mxCell id="apigw" value="&lt;font color=&quot;#cc0000&quot;&gt;&lt;b&gt;API Gateway&lt;/b&gt;&lt;/font&gt;&#xa;&lt;font color=&quot;#cc0000&quot;&gt;&#9888; HIGH: No throttling&lt;/font&gt;" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.api_gateway;fillColor=#E7157B;strokeColor=#ffffff;fontColor=#232F3E;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="600" y="80" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="apigw_priv" value="API Gateway&#xa;PRIVATE (Admin)" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.api_gateway;fillColor=#E7157B;strokeColor=#ffffff;fontColor=#232F3E;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="600" y="220" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Lambda Functions -->
+        <mxCell id="lambda_listings" value="Listings Lambda" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;fillColor=#ED7100;strokeColor=#ffffff;fontColor=#232F3E;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="720" y="80" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lambda_orders" value="&lt;font color=&quot;#cc0000&quot;&gt;&lt;b&gt;Orders Lambda&lt;/b&gt;&lt;/font&gt;&#xa;&lt;font color=&quot;#cc0000&quot;&gt;&#9888; HIGH: No provisioned concurrency&lt;/font&gt;" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;fillColor=#ED7100;strokeColor=#ffffff;fontColor=#232F3E;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="720" y="220" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lambda_coupon" value="&lt;font color=&quot;#cc0000&quot;&gt;&lt;b&gt;Coupon Lambda&lt;/b&gt;&lt;/font&gt;&#xa;&lt;font color=&quot;#cc0000&quot;&gt;&#9888; HIGH: No DLQ&lt;/font&gt;" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;fillColor=#ED7100;strokeColor=#ffffff;fontColor=#232F3E;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="720" y="380" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lambda_notify" value="Notification Lambda" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;fillColor=#ED7100;strokeColor=#ffffff;fontColor=#232F3E;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="720" y="540" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lambda_webhook" value="&lt;font color=&quot;#cc0000&quot;&gt;&lt;b&gt;PayPal Webhook Lambda&lt;/b&gt;&lt;/font&gt;&#xa;&lt;font color=&quot;#cc0000&quot;&gt;&#9888; HIGH: No HMAC verify&lt;/font&gt;" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;fillColor=#ED7100;strokeColor=#ffffff;fontColor=#232F3E;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="380" y="540" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lambda_admin" value="Admin Lambda" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;fillColor=#ED7100;strokeColor=#ffffff;fontColor=#232F3E;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="720" y="220" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lambda_dsr" value="DSR Service Lambda&#xa;GDPR Erasure" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;fillColor=#2da44e;strokeColor=#ffffff;fontColor=#232F3E;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="850" y="700" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Messaging -->
+        <mxCell id="eventbridge" value="EventBridge" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.eventbridge;fillColor=#E7157B;strokeColor=#ffffff;fontColor=#232F3E;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="520" y="460" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sqs_webhook" value="SQS FIFO&#xa;Webhook Buffer" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sqs;fillColor=#E7157B;strokeColor=#ffffff;fontColor=#232F3E;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="260" y="540" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sqs_coupon" value="SQS + DLQ&#xa;Coupon Queue" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sqs;fillColor=#E7157B;strokeColor=#ffffff;fontColor=#232F3E;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="600" y="380" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sqs_notify" value="SQS + DLQ&#xa;Notification Queue" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sqs;fillColor=#E7157B;strokeColor=#ffffff;fontColor=#232F3E;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="600" y="540" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Storage -->
+        <mxCell id="rds_listings" value="RDS PostgreSQL&#xa;Listings Multi-AZ" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.rds;fillColor=#3F8624;strokeColor=#ffffff;fontColor=#232F3E;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="980" y="80" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="rds_orders" value="RDS PostgreSQL&#xa;Orders Multi-AZ" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.rds;fillColor=#3F8624;strokeColor=#ffffff;fontColor=#232F3E;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="980" y="220" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="opensearch" value="OpenSearch&#xa;WARNING: single node" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.opensearch_service;fillColor=#8C4FFF;strokeColor=#ffffff;fontColor=#232F3E;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="980" y="160" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="dynamo_coupon" value="DynamoDB&#xa;Coupon Engine" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.dynamodb;fillColor=#3F8624;strokeColor=#ffffff;fontColor=#232F3E;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="980" y="380" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="dynamo_history" value="DynamoDB&#xa;Transaction History" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.dynamodb;fillColor=#3F8624;strokeColor=#ffffff;fontColor=#232F3E;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="980" y="460" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="dynamo_consent" value="DynamoDB&#xa;Consent Store" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.dynamodb;fillColor=#3F8624;strokeColor=#ffffff;fontColor=#232F3E;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="980" y="540" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="secrets" value="Secrets Manager" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.secrets_manager;fillColor=#DD344C;strokeColor=#ffffff;fontColor=#232F3E;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="980" y="700" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- SES / SNS -->
+        <mxCell id="ses" value="Amazon SES" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ses;fillColor=#E7157B;strokeColor=#ffffff;fontColor=#232F3E;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="850" y="540" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sns" value="Amazon SNS" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sns;fillColor=#E7157B;strokeColor=#ffffff;fontColor=#232F3E;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="980" y="620" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Edges -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f62fe;" edge="1" source="user" target="cloudfront" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f62fe;" edge="1" source="cloudfront" target="waf" parent="aws_cloud"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f62fe;" edge="1" source="waf" target="apigw" parent="aws_cloud"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f62fe;" edge="1" source="cloudfront" target="s3_static" parent="aws_cloud"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" value="JWT" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f62fe;" edge="1" source="cognito" target="apigw" parent="aws_cloud"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" value="GET /listings" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f62fe;" edge="1" source="apigw" target="lambda_listings" parent="aws_cloud"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f62fe;" edge="1" source="lambda_listings" target="opensearch" parent="aws_cloud"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f62fe;" edge="1" source="lambda_listings" target="rds_listings" parent="aws_cloud"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e9" value="POST /orders [JWT]" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f62fe;" edge="1" source="apigw" target="lambda_orders" parent="aws_cloud"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e10" value="checkout" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f62fe;" edge="1" source="lambda_orders" target="paypal_ext" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e11" value="webhook" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#cc0000;fontColor=#cc0000;" edge="1" source="paypal_ext" target="sqs_webhook" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e12" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f62fe;" edge="1" source="sqs_webhook" target="lambda_webhook" parent="aws_cloud"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e13" value="order.completed" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f62fe;" edge="1" source="lambda_webhook" target="eventbridge" parent="aws_cloud"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e14" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f62fe;" edge="1" source="lambda_orders" target="rds_orders" parent="aws_cloud"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e15" value="order.completed" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f62fe;" edge="1" source="eventbridge" target="sqs_coupon" parent="aws_cloud"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e16" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f62fe;" edge="1" source="sqs_coupon" target="lambda_coupon" parent="aws_cloud"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e17" value="conditional write" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f62fe;" edge="1" source="lambda_coupon" target="dynamo_coupon" parent="aws_cloud"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e18" value="append" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f62fe;" edge="1" source="lambda_coupon" target="dynamo_history" parent="aws_cloud"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e19" value="order.completed" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f62fe;" edge="1" source="eventbridge" target="sqs_notify" parent="aws_cloud"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e20" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f62fe;" edge="1" source="sqs_notify" target="lambda_notify" parent="aws_cloud"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e21" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f62fe;" edge="1" source="lambda_notify" target="ses" parent="aws_cloud"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e22" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f62fe;" edge="1" source="lambda_notify" target="sns" parent="aws_cloud"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e23" value="check consent" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f62fe;" edge="1" source="lambda_notify" target="dynamo_consent" parent="aws_cloud"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e24" value="GDPR erase" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;strokeColor=#2da44e;" edge="1" source="lambda_dsr" target="rds_listings" parent="aws_cloud"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e25" value="GDPR erase" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;strokeColor=#2da44e;" edge="1" source="lambda_dsr" target="rds_orders" parent="aws_cloud"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e26" value="tombstone" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;strokeColor=#2da44e;" edge="1" source="lambda_dsr" target="dynamo_history" parent="aws_cloud"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e27" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;strokeColor=#2da44e;" edge="1" source="lambda_dsr" target="dynamo_coupon" parent="aws_cloud"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e28" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;strokeColor=#2da44e;" edge="1" source="lambda_dsr" target="dynamo_consent" parent="aws_cloud"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e29" value="admin" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f62fe;" edge="1" source="admin_user" target="apigw_priv" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

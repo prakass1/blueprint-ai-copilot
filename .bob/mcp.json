@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "blueprint-ai": {
+      "command": "python",
+      "args": ["src/mcp_server/server.py"],
+      "env": {}
+    }
+  }
+}
